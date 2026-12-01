@@ -23,6 +23,7 @@ def parse_ts(s):
     return int(p[0]) * 3600 + int(p[1]) * 60 + float(p[2]) if len(p) == 3 else int(p[0]) * 60 + float(p[1])
 
 
+
 def load(path):
     """Load transcript cues from SRT, VTT, or Whisper JSON."""
     with open(path, encoding="utf-8", errors="replace") as file:
@@ -80,5 +81,7 @@ def load(path):
             current_end,
             " ".join(current_text)
         ))
+
+    return cues
 
     return cues
